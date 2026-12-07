@@ -1,15 +1,24 @@
 <!-- src/app/search-bar/search-bar.html -->
 
 <div class="search-container">
-  <form>
+  <form (ngSubmit)="searchAutoList()">
     <label for="brand-input">Brand</label>
-    <input id="brand-input" type="text" placeholder="Sample: BMW" [(ngModel)]="brandToSearch" name="brand">
-    <button type="button" (click)="searchAutoList()">Search</button>
-    <ul class="results-list">
-        <li *ngFor="let car of filteredAutos">
-            <span>{{ car.modele }}</span>
-            <button class="view-button" (click)="selectedAuto(car)">View more...</button>
-        </li>
-    </ul>
+    <input
+      id="brand-input"
+      type="text"
+      placeholder="Sample: BMW"
+      [(ngModel)]="brandToSearch"
+      name="brand"
+    />
+    <button type="submit">Search</button>
   </form>
+
+  <ul class="results-list">
+    <li *ngFor="let car of filteredAutos">
+      <span>{{ car.modele }}</span>
+      <button type="button" class="view-button" (click)="selectedAuto(car)">
+        View more...
+      </button>
+    </li>
+  </ul>
 </div>

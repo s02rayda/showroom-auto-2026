@@ -1,7 +1,8 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { Auto } from '../auto'; 
+import { Auto } from '../auto';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
 @Component({
   selector: 'app-search-bar',
   standalone: true,
@@ -12,17 +13,20 @@ import { FormsModule } from '@angular/forms';
 export class SearchBar {
   @Input() autos: Auto[] = [];
   @Output() selectAutoEvent = new EventEmitter<Auto>();
-  brandToSearch: string = ''; 
+  brandToSearch: string = '';
   filteredAutos: Auto[] = [];
+
   searchAutoList() {
-    if (!this.brandToSearch) {
+    const query = this.brandToSearch.trim().toLowerCase();
+    if (!query) {
       this.filteredAutos = [];
       return;
     }
     this.filteredAutos = this.autos.filter(
-      auto => auto.marque.toLowerCase() === this.brandToSearch.toLowerCase()
+      auto => auto.marque.toLowerCase() === query
     );
   }
+
   selectedAuto(auto: Auto) {
     this.selectAutoEvent.emit(auto);
   }

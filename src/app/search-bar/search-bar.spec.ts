@@ -1,23 +1,23 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { TestBed } from '@angular/core/testing';
 import { SearchBar } from './search-bar';
 
 describe('SearchBar', () => {
-  let component: SearchBar;
-  let fixture: ComponentFixture<SearchBar>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SearchBar]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(SearchBar);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+      imports: [SearchBar],
+    }).compileComponents();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(SearchBar);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', () => {
+    const fixture = TestBed.createComponent(SearchBar);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Welcome to my showroom');
   });
 });
